@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-season="winter">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>节气万象 · 二十四节气文化网站</title>
+  <meta name="description" content="二十四节气的闰月与农历落地、律吕调阳与五音、斗柄星空与十二辰、数九三伏入梅，以及立春换年的干支岁首。">
+  <link rel="stylesheet" href="css/style.css?v=12">
+</head>
+<body data-page="cosmos">
+
+<div id="progress"></div>
+
+<div id="bgArt" aria-hidden="true">
+  <div class="grain"></div>
+  <div class="wash w1"></div>
+  <div class="wash w2"></div>
+  <div class="wash w3"></div>
+  <canvas id="motif"></canvas>
+</div>
+
+<nav class="navbar">
+  <a class="logo" href="index.html">
+    <span class="seal">节气<br>拾遗</span>
+    <span><b>节气拾遗</b><small>SOLAR TERMS · 时间里的中国</small></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">首页</a></li>
+    <li><a href="gallery.html">节气图鉴</a></li>
+    <li><a href="culture.html">文化长廊</a></li>
+    <li><a href="cosmos.html">节气万象</a></li>
+    <li><a href="health.html">顺时养生</a></li>
+    <li><a href="customs.html">民俗互动</a></li>
+  </ul>
+  <div class="nav-tools">
+    <button class="sz" id="seasonBtn" title="切换四季主题色">冬 · 藏</button>
+  </div>
+</nav>
+
+<main>
+
+  <!-- ============ 页头 ============ -->
+  <header class="cos-hero">
+    <div class="wrap">
+      <span class="en">COSMOS · 万象</span>
+      <h1>节气不止二十四</h1>
+      <p>把它放回历史、星空、音律和古人的日常里看：二十四节气不是一张孤零零的名单，
+        而是一整套看天、量地、定音、过日子的方法。</p>
+      <div class="cos-count">
+        <i><b>4</b>季</i>
+        <i><b>24</b>节气</i>
+        <i><b>72</b>候</i>
+        <i><b>12</b>律吕</i>
+      </div>
+      <figure class="cos-plate">
+        <img src="images/cosmos-sky.jpg" alt="水墨夜空中的北斗七星，朱砂点连成斗形">
+        <figcaption>北斗七星 · 水墨写意</figcaption>
+      </figure>
+    </div>
+  </header>
+
+  <!-- ============ 一、闰月 ============ -->
+  <section class="section" id="leap">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="en">LUNAR · 闰月</span>
+        <h2>节气落进农历，就多出一个闰月</h2>
+        <p>节气是太阳的尺子，农历是月亮的日历。两把尺子一年差十一天，古人用「闰月」把差补回来。</p>
+        <div class="rule"></div>
+      </div>
+
+      <p class="leap-lead">节气的来历、黄经与定气，文化长廊的<a href="culture.html#c1">「由来」</a>与<a href="culture.html#c2">「天文」</a>两章已经讲过；这一节只回答一个问题：<strong>二十四节气怎么在农历里落地。</strong></p>
+
+      <div class="leap-facts">
+        <div><b>354</b><span>十二个朔望月</span></div>
+        <div class="lf-vs">比回归年 365.24 天少了 <b>11</b> 天</div>
+        <div><b>19</b><span>年七闰，差数追平</span></div>
+      </div>
+
+      <div class="leap-switch" id="leapSwitch">
+        <button type="button" data-y="2025" class="on">2025 乙巳年 · 闰六月</button>
+        <button type="button" data-y="2026">2026 丙午年 · 平年</button>
+        <button type="button" data-y="2028">2028 戊申年 · 闰五月</button>
+        <button type="button" data-y="2031">2031 辛亥年 · 闰三月</button>
+      </div>
+
+      <div class="leap-strip" id="leapStrip" aria-label="农历各月与所含节气"></div>
+      <p class="leap-cap" id="leapCap"></p>
+
+      <div class="leap-cards">
+        <div class="leap-card">
+          <span class="lc-no">01</span>
+          <h4>为什么要闰</h4>
+          <p>一个朔望月平均 29.53 天，十二个月只有 354 天；节气年按太阳算，是 365.24 天。每年差出 11 天，三年就差一个月——不补，春节会一年年往夏天跑。</p>
+        </div>
+        <div class="leap-card">
+          <span class="lc-no">02</span>
+          <h4>闰哪一个月</h4>
+          <p>规则只有一句：<strong>没有中气的月份，就设为闰月</strong>。二十四气里，立春、惊蛰这类叫「节」，雨水、春分这类叫「中气」。2025 年的闰六月只有立秋、没有处暑，所以就闰在六月后面。</p>
+        </div>
+        <div class="leap-card">
+          <span class="lc-no">03</span>
+          <h4>十九年七闰</h4>
+          <p>19 个回归年约等于 235 个朔望月，正好排成 12×19＋7 个月。所以 19 年里加 7 个闰月，春节就总在冬末春初。2025 闰六月，2028 闰五月，2031 闰三月。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 三、律吕调阳 ============ -->
+  <section class="lu-band" id="lulu">
+    <div class="wrap">
+      <div class="lu-head">
+        <span class="en">PITCH · 律吕</span>
+        <h2>律吕调阳</h2>
+        <p class="lu-lead">「闰余成岁，律吕调阳。」<cite>《千字文》</cite></p>
+        <p class="lu-sub">十二根管子，量出一年的阴阳：一根管统一个月，一个月含一节一气。点任意一根律管，或点它下面的两个节气，都能听这个月的音。</p>
+      </div>
+
+      <div class="lu-stage">
+        <div class="lu-left">
+          <p class="lu-pipes-cap">十二根律管，管长按律数递减 —— 黄钟 81，应钟 42.67</p>
+          <div class="lu-pipes" id="luPipes"></div>
+          <div class="lu-terms" id="luTerms" aria-label="十二律各统两气"></div>
+        </div>
+        <div class="lu-readout" id="luReadout"></div>
+      </div>
+      <p class="lu-terms-note">一律统两气：月初为「节」，月中为「气」。十二律 × 两气，正好二十四节气。</p>
+
+      <div class="wu-block">
+        <div class="wu-head">
+          <h4>五音：从一根黄钟管里，生出宫商角徵羽</h4>
+          <button id="wuPlay" type="button">▶ 顺序听一遍</button>
+        </div>
+        <p class="wu-intro">宫、商、角、徵、羽不是五个随手挑的音，而是从宫音按三分损益一路生出来的：宫生徵（损）、徵生商（益）、商生羽（损）、羽生角（益）。点一个音，上面那根对应的律管会亮，右边读数也会跟着换。</p>
+        <div class="wu-row" id="wuRow"></div>
+        <p class="wu-note">十二律轮流作宫，叫<strong>旋相为宫</strong>：宫音换一根管，五音就整体挪一次，理论上可得 12 × 5 ＝ 60 调；再加变宫、变徵，就是 84 调。同一支曲子换一个宫，情绪就换了一层——古人说的「移宫换羽」，换的就是这个。</p>
+      </div>
+
+      <div class="lu-chain">
+        <div class="lu-chain-head">
+          <h3>三分损益：十二律是怎么一根一根生出来的</h3>
+          <button id="luGen" type="button">▶ 生律一遍</button>
+        </div>
+        <div class="lu-chain-track" id="luChain"></div>
+        <p class="lu-chain-note">
+          黄钟 81 → 林钟 54（损三分之一）→ 太簇 72（益三分之一）→ 南吕 48 …… 每生一次，管子不是短一截就是长一截。
+          生到第十二次，仲吕再生黄钟只得 39.95，而黄钟的一半是 40.5——差的就是这一点，古人算了一千年。明代朱载堉 1584 年用十二平均律把它抹平，比欧洲早约一百年。
+        </p>
+      </div>
+
+      <div class="lu-grid2">
+        <div class="lu-text">
+          <h3>六律为阳，六吕为阴</h3>
+          <p>十二律分两半：六个阳律叫<strong>六律</strong>——黄钟、太簇、姑洗、蕤宾、夷则、无射；六个阴吕叫<strong>六吕</strong>——大吕、夹钟、仲吕、林钟、南吕、应钟。阳律管长，阴吕管短，一阳一阴交替排开，正好十二个月。</p>
+          <p>黄钟应十一月，大吕应十二月，太簇应正月……一律一月，走完一年。所以叫「律吕调阳」——用十二根管子，去校准一年的阴阳气候。</p>
+          <p>这套算法一路往下推：汉代京房推到六十律，南朝钱乐之推到三百六十律，都是想把「仲吕还生黄钟」差的那一点续上；直到明代朱载堉用 2 的十二次方根把十二律拉平，才从算法上彻底合拢。一根管子，牵着两千年的数学。</p>
+
+          <h3>一律一月，一月两节：律吕、月建与节气怎么对上</h3>
+          <p>十二律对应十二月，每一律统一个月，每个月又含一节、一气。月建（十二辰）标当月斗柄指到哪儿，节气标太阳走到哪一度，三者一一对齐：十一月斗柄指子、为子月，应黄钟，节是大雪、气是冬至；正月斗柄指寅、为寅月，应太簇，节是立春、气是雨水。律管定音之高低，月建标月之方位，节气记日之寒暑——三套符号环环相扣，说的是同一年的十二个月，不必另立一张重复的表。</p>
+
+          <h3>候气：把管子埋进土里</h3>
+          <p>《后汉书 · 律历志》记了一套办法：密室缇幕，按十二辰把十二根律管埋进土里，管口填上葭莩灰。到了那个月，气一到，灰就自己飞出管口。这套实验今天看未必成立，但它说明一件事——在古人那里，音律、月份、节气，本来就是同一套东西。</p>
+
+          <h3>律度量衡：一把尺子也从这里来</h3>
+          <p>《汉书 · 律历志》说，长度的单位起于黄钟之长，容量的单位起于黄钟之龠，重量的单位起于黄钟之重。一根律管，同时是音高、是尺、是斗、是秤——这是中国古代最漂亮的一次「标准化」。</p>
+
+          <h3>律历同源：一天也分八十一分</h3>
+          <p>黄钟律数 81，落到历法里，就是「八十一分律历」：汉代《太初历》把一日分成 81 分，一个朔望月写作 29 又 81 分之 43 日。为什么偏偏是 81？因为黄钟管长九寸、律数八十一——音高的起点，同时成了历法的分母。十二律管定音，八十一分定日，律与历共用一把尺子，古人把这件事叫「律历合一」。</p>
+        </div>
+        <figure class="lu-poster">
+          <img src="images/lulu-poster.jpg" alt="深蓝星空中金色粒子轨道环绕中心声核的概念图">
+          <figcaption>十二律吕 · 概念图<br><span>AI 生成 · 意象图</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 四、星空 ============ -->
+  <section class="sky-band" id="bei">
+    <div class="wrap">
+      <div class="sky-head">
+        <span class="en">ASTERISM · 星空</span>
+        <h2>斗柄指到哪儿，节气就在哪儿</h2>
+        <p>在没有钟表、没有日历的年代，节气是抬头看出来的。把北斗放进二十四节气的盘里，斗柄转一格，人间换一气。</p>
+      </div>
+
+      <div class="sky-stage">
+        <svg id="skySvg" viewBox="0 0 1180 680" role="img" aria-label="北斗七星与二十四节气盘"></svg>
+        <div class="sky-pick" id="skyPick">
+          <button type="button" data-m="0">春生</button>
+          <button type="button" data-m="3">夏长</button>
+          <button type="button" data-m="6">秋收</button>
+          <button type="button" data-m="9">冬藏</button>
+        </div>
+        <div class="sky-cap" id="skyCap"></div>
+        <div class="sky-act">
+          <button id="skyGo" type="button">试听本月律</button>
+          <button id="skyYear" type="button" class="sky-ghost">斗转一年 ↻</button>
+        </div>
+        <p class="sky-legend">外圈：二十四节气　·　内圈：十二辰（月建）　·　盘心：北斗绕北极星</p>
+      </div>
+
+      <div class="sky-cols">
+        <div class="sky-col">
+          <h4>斗建：一根斗柄，就是一部月历</h4>
+          <p>把天赤道附近划成十二辰，斗柄所指的辰，就是当月月建：正月建寅、二月建卯，一路推到十二月建丑。二十四节气里的「节」，正是十二个月的起点——立春是正月节，惊蛰是二月节。点盘上任意一个节气，斗柄会转到它所在的那个月。</p>
+          <p>《鹖冠子 · 环流》把这套观察写成四句：「斗柄东指，天下皆春；斗柄南指，天下皆夏；斗柄西指，天下皆秋；斗柄北指，天下皆冬。」四句话，就是四时。</p>
+        </div>
+        <div class="sky-col">
+          <h4>二十八宿：把天空分成四块</h4>
+          <p>东方苍龙（角亢氐房心尾箕）、北方玄武（斗牛女虚危室壁）、西方白虎（奎娄胃昴毕觜参）、南方朱雀（井鬼柳星张翼轸），各七宿，合起来一圈。节气看太阳，二十八宿看月亮走到哪儿。</p>
+        </div>
+        <div class="sky-col">
+          <h4>二月二，龙抬头</h4>
+          <p>说的不是传说，是角宿——苍龙的龙角——在黄昏后第一次从东方地平线升起。那天大约在惊蛰与春分之间，正是春耕开始的时候。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 五、数九 · 三伏 · 入梅 ============ -->
+  <section class="section" id="extra">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="en">BEYOND · 节气之外</span>
+        <h2>节气之外，还有几把尺子</h2>
+        <p>数九、三伏、入梅都不在二十四节气里，却都从节气上长出来。</p>
+        <div class="rule"></div>
+      </div>
+
+      <div class="extra-grid">
+        <article class="extra-card">
+          <span class="tag">冬至起 · 八十一天</span>
+          <h4>数九</h4>
+          <p>从冬至那天开始数，每九天一段，数完九九八十一天，寒气就尽了。所以冬至叫「交九」，最冷的三九四九，正好落在小寒、大寒里。</p>
+          <p class="quote">一九二九不出手，三九四九冰上走，五九六九沿河看柳，七九河开，八九雁来，九九加一九，耕牛遍地走。</p>
+          <p class="small">古人还画「九九消寒图」：一枝素梅九朵，每朵九瓣，每天染一瓣，染完九朵，春天就到了。</p>
+        </article>
+
+        <article class="extra-card">
+          <span class="tag">夏至三庚 · 立秋一庚</span>
+          <h4>三伏</h4>
+          <p>伏天不按节气算，按干支算：夏至后第三个庚日入伏，第四个庚日中伏，立秋后第一个庚日末伏。庚日每十天一个，所以三伏有时三十天，有时四十天。</p>
+          <p class="quote">夏至三庚便数伏。</p>
+          <p class="small">这也是为什么每年「哪天入伏」都要查——它不是一个固定日期，而是一次干支推算。</p>
+        </article>
+
+        <article class="extra-card">
+          <span class="tag">芒种后丙日 · 小暑后未日</span>
+          <h4>入梅 · 出梅</h4>
+          <p>江南把芒种后第一个丙日叫入梅，小暑后第一个未日出梅。梅雨一来，衣服发霉、器物返潮，所以也叫「霉雨」。</p>
+          <p class="quote">黄梅时节家家雨，青草池塘处处蛙。</p>
+          <p class="small">节气给的是太阳的位置，梅雨给的是雨带的位置——两套系统，一起决定江南人这一个月怎么过。</p>
+        </article>
+      </div>
+
+      <p class="note" style="margin-top:24px;font-size:14px">
+        干支纪日：十天干配十二地支，六十天一个循环。所以「庚日」「丙日」「未日」都是可以算出来的——古人把日子编了号，才敢把入伏、入梅这种事先说出去。
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ 六、干支 ============ -->
+  <section class="section" id="ganzhi">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="en">GANZHI · 干支</span>
+        <h2>节气是时间的关节</h2>
+        <p>立春换年，节交换月。四柱与干支纪年以立春为界；民间生肖习惯从春节算，两套口径并存。</p>
+        <div class="rule"></div>
+      </div>
+
+      <p class="gz-lead">同一个生日，按农历（春节）算属兔，按干支（立春）算却属龙——不是谁算错了，是两套年历换年的时刻不同。拖一下滑杆，看两条年界怎么错开。</p>
+
+      <div class="gz-demo">
+        <div class="gz-switch" id="gzSwitch">
+          <button type="button" data-y="2024" class="on">2024 · 立春在春节前</button>
+          <button type="button" data-y="2025">2025 · 立春在春节后</button>
+          <button type="button" data-y="2026">2026 · 立春在春节前</button>
+          <button type="button" data-y="2027">2027 · 立春在春节前</button>
+          <button type="button" data-y="2028">2028 · 立春在春节后</button>
+          <button type="button" data-y="2029">2029 · 立春在春节前</button>
+        </div>
+        <div class="gz-axis" id="gzAxis">
+          <div class="gz-months" id="gzMonths"></div>
+          <div class="gz-row"><span class="gz-tag">农历年</span><div class="gz-bar" id="gzBarLunar"></div></div>
+          <div class="gz-row"><span class="gz-tag">干支年</span><div class="gz-bar" id="gzBarGz"></div></div>
+          <div class="gz-cursor" id="gzCursor"></div>
+        </div>
+        <input class="gz-range" id="gzRange" type="range" min="0" max="29" step="1" value="17" aria-label="选择日期">
+        <div class="gz-read" id="gzRead"></div>
+        <p class="gz-hint">色块交界，就是这一年换年的那一天。</p>
+      </div>
+
+      <div class="gz-cards">
+        <div class="gz-card">
+          <h4>立春换年</h4>
+          <p>干支纪年与四柱里的年柱，以立春为岁首；民间生肖多从春节算，于是同一个生日常有两种说法。2024 年 2 月 4 日立春，2 月 10 日才春节：2 月 5—9 日出生的人，农历还在癸卯兔年，干支已入甲辰龙年。</p>
+        </div>
+        <div class="gz-card">
+          <h4>节交换月</h4>
+          <p>十二个「节」各开一个干支月：立春开寅月，惊蛰开卯月，清明开辰月……小寒开丑月。中气不换月，只标月中——所以排八字看月，看节不看气。</p>
+        </div>
+        <div class="gz-card">
+          <h4>六十甲子</h4>
+          <p>十天干配十二地支，阴阳相偶，只得六十组：六十年一轮、六十月一轮、六十日一轮、六十时辰一轮。同样是「甲子」，落在年、月、日、时上，各是另一层时间。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============ 结语 ============ -->
+  <section class="cos-coda">
+    <div class="wrap">
+      <p class="coda-line">闰余成岁，律吕调阳；<br>斗转星移，寒暑相推。</p>
+      <p class="coda-text">闰月把农历拉回太阳，律吕把音高对齐月份，斗柄把星空读成月历，干支把日子编成序号——四套系统，共用二十四节气这一根骨架。节气从来不是一张名单，而是古人把天、地、声、时缝在一起的一件衣裳。</p>
+      <span class="coda-seal">节气<br>拾遗</span>
+    </div>
+  </section>
+
+</main>
+
+<div class="foot-hill" aria-hidden="true">
+  <svg viewBox="0 0 1440 140" preserveAspectRatio="none">
+    <defs>
+      <filter id="softHill" x="-10%" y="-40%" width="120%" height="200%">
+        <feGaussianBlur stdDeviation="3"/>
+      </filter>
+    </defs>
+    <path filter="url(#softHill)" fill="var(--hill1)" opacity=".38"
+      d="M0,104 C110,72 190,98 300,76 C410,54 470,88 566,80 C672,71 726,102 828,86 C930,70 1004,98 1108,82 C1212,66 1320,94 1440,76 L1440,140 L0,140 Z"/>
+    <path fill="var(--hill2)" opacity=".62"
+      d="M0,116 C130,96 210,118 320,100 C430,82 500,110 606,100 C712,90 780,116 886,102 C992,88 1070,112 1178,98 C1286,84 1360,108 1440,100 L1440,140 L0,140 Z"/>
+    <path fill="var(--hill3)"
+      d="M0,128 C160,120 260,130 380,124 C500,118 600,130 720,126 C840,122 940,132 1060,126 C1180,120 1320,130 1440,124 L1440,140 L0,140 Z"/>
+  </svg>
+</div>
+
+<footer>
+  <div class="f-logo">节气拾遗</div>
+  <p>春生夏长，秋收冬藏 —— 二十四节气文化志</p>
+  <div class="f-line"></div>
+  <p>版权所有 &copy; 2026 节气拾遗文化网 ｜ 制作人：李昕 ｜ 班级：计算机科学与技术</p>
+  <p>联系方式：<a href="mailto:lixin@example.com">lixin@qq.com</a> ｜ 项目仓库：<a href="https://github.com/" target="_blank" rel="noopener">GitHub</a></p>
+  <p>内容整理自《淮南子 · 天文训》《鹖冠子 · 环流》《礼记 · 月令》《后汉书 · 律历志》《汉书 · 律历志》及公开非遗资料，仅用于课程学习与传统文化推广。</p>
+</footer>
+
+<button id="backTop" title="回到顶部">↑</button>
+
+<script src="js/script.js?v=12"></script>
+</body>
+</html>

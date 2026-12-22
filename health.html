@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-season="winter">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>顺时养生 · 节气拾遗 | 二十四节气文化网站</title>
+  <meta name="description" content="按二十四节气顺时养生：此刻的起居、饮食、运动、情志建议，四季养生总纲，二十四节气养生速查表与十二时辰养生。">
+  <link rel="stylesheet" href="css/style.css?v=12">
+</head>
+<body data-page="health">
+
+<div id="progress"></div>
+
+<!-- ===================== 背景层：纸纤维 + 季相墨晕 + 飘落物候 ===================== -->
+<div id="bgArt" aria-hidden="true">
+  <div class="grain"></div>
+  <div class="wash w1"></div>
+  <div class="wash w2"></div>
+  <div class="wash w3"></div>
+  <canvas id="motif"></canvas>
+</div>
+
+<!-- ===================== 导航栏 ===================== -->
+<nav class="navbar">
+  <a class="logo" href="index.html">
+    <span class="seal">节气<br>拾遗</span>
+    <span><b>节气拾遗</b><small>SOLAR TERMS · 时间里的中国</small></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">首页</a></li>
+    <li><a href="gallery.html">节气图鉴</a></li>
+    <li><a href="culture.html">文化长廊</a></li>
+    <li><a href="cosmos.html">节气万象</a></li>
+    <li><a href="health.html">顺时养生</a></li>
+    <li><a href="customs.html">民俗互动</a></li>
+  </ul>
+  <div class="nav-tools">
+    <button class="sz" id="seasonBtn" title="切换四季主题色">冬 · 藏</button>
+  </div>
+</nav>
+
+<main>
+
+  <!-- ===================== 页头：药圃与茶灶 ===================== -->
+  <header class="page-hero">
+    <img src="images/health-hero.jpg" alt="水墨庭院：砂铫煮茶、药圃田埂" class="ph-img">
+    <div class="ph-veil"></div>
+    <div class="ph-inner">
+      <span class="en">SEASONAL WELLNESS · 顺时</span>
+      <h1>顺时养生</h1>
+      <p>《素问》说「顺四时而适寒暑」。二十四节气本是农时，也是中国人给自己排的作息表：<br>
+         什么时候睡、吃什么、动多少、气往哪儿放，节气都写好了。</p>
+      <div class="ph-facts">
+        <span><b>4</b>时</span><span><b>24</b>节气</span><span><b>72</b>候</span><span><b>12</b>时辰</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== 此刻的养生笺（JS 按当前节气生成） ===================== -->
+  <section class="section" id="sec-now">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="en">TODAY · 此刻</span>
+        <h2>此刻的养生笺</h2>
+        <p>不用翻日历：这一段会跟着今天的节气自动改写。四条建议，挑一条加到今日清单就好。</p>
+        <div class="rule"></div>
+      </div>
+      <div class="now-health reveal" id="nowHealth"></div>
+    </div>
+  </section>
+
+  <!-- ===================== 四季养生总纲 ===================== -->
+  <section class="section" id="sec-season">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="en">FOUR SEASONS · 四时</span>
+        <h2>四季养生总纲</h2>
+        <p>春养肝、夏养心、秋养肺、冬养肾。四季各有各的脏腑、颜色与脾气，先把总纲立住，再看细的。</p>
+        <div class="rule"></div>
+      </div>
+      <div class="sh-grid" id="seasonHealth"></div>
+      <p class="note">四段原文都出自《黄帝内经 · 素问 · 四气调神大论》，是中国最早的「作息指南」——把一年当成一天的四个时段来安排起居。</p>
+    </div>
+  </section>
+
+  <!-- ===================== 二十四节气养生速查 ===================== -->
+  <section class="section" id="sec-table">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="en">QUICK LOOK · 速查</span>
+        <h2>二十四节气养生速查</h2>
+        <p>一张表看全一年：每个节气的起居、饮食、运动、情志。点任意一行，右侧抽屉会展开它的三候与习俗。</p>
+        <div class="rule"></div>
+      </div>
+
+      <div class="hy-tools reveal">
+        <div class="search">
+          <span style="color:var(--red)">◎</span>
+          <input type="text" id="hySearch" placeholder="搜节气或食材，如 冬至 / 羊肉" aria-label="搜索养生建议">
+        </div>
+        <div class="chips-line" id="hyChips">
+          <button type="button" data-f="all" class="active">全部</button>
+          <button type="button" data-f="spring">春</button>
+          <button type="button" data-f="summer">夏</button>
+          <button type="button" data-f="autumn">秋</button>
+          <button type="button" data-f="winter">冬</button>
+        </div>
+        <span class="hy-count" id="hyCount"></span>
+      </div>
+
+      <div class="table-wrap reveal">
+        <table class="jq-table hy-table">
+          <caption>二十四节气养生速查表（内容整理自公开的中医养生常识与节气资料）</caption>
+          <thead>
+            <tr><th>节气</th><th>起居 · 怎么睡</th><th>饮食 · 吃什么</th><th>运动 · 怎么动</th><th>情志 · 怎么放</th></tr>
+          </thead>
+          <tbody id="hyBody"></tbody>
+        </table>
+      </div>
+      <p class="note">提示：同一条建议在不同体质上效果不同。怕冷的人少碰生冷，爱上火的人少碰辛辣——表里是「通用解」，具体还得看你自己。</p>
+    </div>
+  </section>
+
+  <!-- ===================== 十二时辰 ===================== -->
+  <section class="section" id="sec-shichen">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="en">TWELVE HOURS · 一日</span>
+        <h2>十二时辰：一天的节气</h2>
+        <p>一年有二十四节气，一天有十二时辰。把节气缩小到一天，就是这套「什么时辰该做什么」的老规矩。</p>
+        <div class="rule"></div>
+      </div>
+      <div class="sc-grid" id="shichen"></div>
+      <p class="note">这并不是要求严格照办。它的价值在于提醒：身体本来有节律，熬夜、错过饭点、久坐，都是在跟这个节律较劲。</p>
+    </div>
+  </section>
+
+  <!-- ===================== 体质小测（表单） ===================== -->
+  <section class="section" id="sec-quiz">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="en">QUICK CHECK · 小测</span>
+        <h2>按你的情况，给一份今日建议</h2>
+        <p>选三项，点一下按钮，就会把「节气 + 体质 + 作息 + 场景」合成一份只属于今天的清单。</p>
+        <div class="rule"></div>
+      </div>
+
+      <form class="quiz reveal" id="quiz" onsubmit="return false">
+        <div class="quiz-row">
+          <label for="qTizhi">你的体质</label>
+          <select id="qTizhi">
+            <option value="pinghe">平和质 · 吃得香睡得好</option>
+            <option value="qixu">气虚质 · 容易累、说话没劲</option>
+            <option value="yangxu">阳虚质 · 怕冷、手脚凉</option>
+            <option value="yinxu">阴虚质 · 口干、手足心热</option>
+            <option value="tanshi">痰湿质 · 身重、舌苔厚</option>
+            <option value="shire">湿热质 · 易长痘、口苦</option>
+            <option value="xueyu">血瘀质 · 面色暗、易瘀青</option>
+            <option value="qiyu">气郁质 · 情绪闷、爱叹气</option>
+          </select>
+        </div>
+        <div class="quiz-row">
+          <label for="qZuoxi">你的作息</label>
+          <select id="qZuoxi">
+            <option value="zao">早睡早起</option>
+            <option value="wan">晚睡晚起</option>
+            <option value="luan">作息不太规律</option>
+          </select>
+        </div>
+        <div class="quiz-row">
+          <label for="qChangjing">你的一天</label>
+          <select id="qChangjing">
+            <option value="jiu">久坐办公或上课</option>
+            <option value="hu">经常在户外</option>
+            <option value="ye">常熬夜赶工</option>
+          </select>
+        </div>
+        <button class="btn" type="button" id="quizBtn">生成今日建议</button>
+      </form>
+
+      <div class="quiz-out" id="quizOut"></div>
+    </div>
+  </section>
+
+  <!-- ===================== 三个误区 ===================== -->
+  <section class="section" id="sec-myth">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="en">MISREADINGS · 易错</span>
+        <h2>三个常见误区</h2>
+        <p>节气养生最容易被讲成玄学。下面三条，是这门老学问最常被念歪的地方。</p>
+        <div class="rule"></div>
+      </div>
+      <div class="myth-grid reveal">
+        <article class="myth">
+          <span class="num">01</span>
+          <h4>「节气当天必须吃某样东西」</h4>
+          <p>饺子、青团、腊八粥都是地域习俗，不是药方。它们的意义在「跟家人一起过这个日子」，不在营养。喜欢就吃，吃多了糯米照样积食。</p>
+        </article>
+        <article class="myth">
+          <span class="num">02</span>
+          <h4>「贴秋膘 = 多吃肉」</h4>
+          <p>古人贴秋膘，是因为夏天体力消耗大、饭菜清淡，入秋需要补回一点。今天多数人夏天并不缺热量，贴秋膘更应该理解成「恢复规律饮食」，而不是放开吃。</p>
+        </article>
+        <article class="myth">
+          <span class="num">03</span>
+          <h4>「春捂秋冻，所以越捂越好」</h4>
+          <p>春捂的重点是「别减太快」，尤其护住颈背与脚；秋冻也有底线——老人、孩子和心血管不好的人不适合硬冻。老话都给了一个度，别只记半句。</p>
+        </article>
+      </div>
+      <p class="disclaim">
+        本页所有内容属于传统文化科普，整理自《黄帝内经 · 素问》《遵生八笺》等公开资料与常见养生常识，
+        <b>不构成医疗建议</b>。若有明确疾病、正在服药或处于孕期，请以医生意见为准。
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===================== 页脚前的山峦收束 ===================== -->
+<div class="foot-hill" aria-hidden="true">
+  <svg viewBox="0 0 1440 140" preserveAspectRatio="none">
+    <defs>
+      <filter id="softHill" x="-10%" y="-40%" width="120%" height="200%">
+        <feGaussianBlur stdDeviation="3"/>
+      </filter>
+    </defs>
+    <path filter="url(#softHill)" fill="var(--hill1)" opacity=".38"
+      d="M0,104 C110,72 190,98 300,76 C410,54 470,88 566,80 C672,71 726,102 828,86 C930,70 1004,98 1108,82 C1212,66 1320,94 1440,76 L1440,140 L0,140 Z"/>
+    <path fill="var(--hill2)" opacity=".62"
+      d="M0,116 C130,96 210,118 320,100 C430,82 500,110 606,100 C712,90 780,116 886,102 C992,88 1070,112 1178,98 C1286,84 1360,108 1440,100 L1440,140 L0,140 Z"/>
+    <path fill="var(--hill3)"
+      d="M0,128 C160,120 260,130 380,124 C500,118 600,130 720,126 C840,122 940,132 1060,126 C1180,120 1320,130 1440,124 L1440,140 L0,140 Z"/>
+  </svg>
+</div>
+<footer>
+  <div class="f-logo">节气拾遗</div>
+  <p>春生夏长，秋收冬藏 —— 二十四节气文化志</p>
+  <div class="f-line"></div>
+  <p>版权所有 &copy; 2026 节气拾遗文化网 ｜ 制作人：李昕 ｜ 班级：计算机科学与技术</p>
+  <p>联系方式：<a href="mailto:lixin@example.com">lixin@example.com</a> ｜ 项目仓库：<a href="https://github.com/" target="_blank" rel="noopener">GitHub</a></p>
+  <p>内容整理自《淮南子 · 天文训》《月令七十二候集解》及公开非遗资料，仅用于课程学习与传统文化推广。</p>
+</footer>
+
+<button id="backTop" title="回到顶部">↑</button>
+
+<script src="js/script.js?v=12"></script>
+</body>
+</html>

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-season="winter">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>文化长廊 · 二十四节气文化网站</title>
+  <meta name="description" content="二十四节气的由来、天文原理、七十二候的来历、历史流转、诗词农谚与典籍引证。">
+  <link rel="stylesheet" href="css/style.css?v=12">
+</head>
+<body data-page="culture">
+
+<div id="progress"></div>
+
+<!-- ===================== 背景层：纸纤维 + 季相墨晕 + 飘落物候 ===================== -->
+<div id="bgArt" aria-hidden="true">
+  <div class="grain"></div>
+  <div class="wash w1"></div>
+  <div class="wash w2"></div>
+  <div class="wash w3"></div>
+  <canvas id="motif"></canvas>
+</div>
+
+<nav class="navbar">
+  <a class="logo" href="index.html">
+    <span class="seal">节气<br>拾遗</span>
+    <span><b>节气拾遗</b><small>SOLAR TERMS · 时间里的中国</small></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">首页</a></li>
+    <li><a href="gallery.html">节气图鉴</a></li>
+    <li><a href="culture.html">文化长廊</a></li>
+    <li><a href="cosmos.html">节气万象</a></li>
+    <li><a href="health.html">顺时养生</a></li>
+    <li><a href="customs.html">民俗互动</a></li>
+  </ul>
+  <div class="nav-tools">
+    <button class="sz" id="seasonBtn" title="切换四季主题色">冬 · 藏</button>
+  </div>
+</nav>
+
+<main>
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="en">CULTURE · 长廊</span>
+        <h2>文化长廊</h2>
+        <p>八章，从一根木杆的影子讲到人类非遗。左边目录跟着你走，点哪一章去哪一章。</p>
+        <div class="rule"></div>
+      </div>
+
+      <div class="culture-wrap">
+        <!-- 左侧目录 -->
+        <aside class="toc" id="toc">
+          <h6>CONTENTS · 目录</h6>
+          <a href="#c1" data-t="c1"><i>01</i><b>由来</b></a>
+          <a href="#c2" data-t="c2"><i>02</i><b>天文</b></a>
+          <a href="#c3" data-t="c3"><i>03</i><b>七十二候</b></a>
+          <a href="#c4" data-t="c4"><i>04</i><b>流转</b></a>
+          <a href="#c5" data-t="c5"><i>05</i><b>诗里的节气</b></a>
+          <a href="#c6" data-t="c6"><i>06</i><b>农谚</b></a>
+          <a href="#c7" data-t="c7"><i>07</i><b>典籍里的节气</b></a>
+          <a href="#c8" data-t="c8"><i>08</i><b>给现代人的话</b></a>
+          <p class="toc-note">想直接看某一节的三候、习俗与养生，点开任意典籍卡片即可在右侧抽屉查看，按 <b>Esc</b> 关掉抽屉。</p>
+        </aside>
+
+        <div class="chaps">
+          <!-- 01 由来 -->
+          <section class="chap reveal" id="c1">
+            <div class="chap-head">
+              <span class="chap-no">01</span>
+              <h3>由来</h3><em>ORIGIN</em>
+              <span class="cn">从一根木杆开始</span>
+            </div>
+            <div class="prose clearfix">
+              <div class="figure float-img">
+                <img src="images/origin.jpg" alt="古人立杆测日影">
+                <div class="caption">立八尺之表，测正午影长</div>
+              </div>
+              <p>三千年前的黄河流域，农人立一根木杆在地里，看正午的影子长短：影最长之日为冬至，最短之日为夏至。这是二十四节气最早的胚芽——它不是某一个人的发明，而是无数代人把脚踩在泥土里量出来的经验。</p>
+              <p>到汉武帝时期，《太初历》正式把二十四节气收入国家历法，从此它有了名分。此后《淮南子 · 天文训》完整记录了二十四节气的名称与次序，与我们今天所用完全一致。</p>
+              <p>它的内核是天人合一：天的节律、地的物候、人的起居，三者在同一套刻度上共振。春生夏长是天的命令，秋收冬藏是人的回应。所谓顺天应时，不是被动服从，而是懂得在合适的时候做合适的事。</p>
+              <div class="pull">顺天者，不违其时。</div>
+              <p class="note">2016 年 11 月 30 日，二十四节气被联合国教科文组织列入人类非物质文化遗产代表作名录，被称为「中国人通过观察太阳周年运动而形成的时间知识体系及其实践」。</p>
+            </div>
+          </section>
+
+          <!-- 02 天文 -->
+          <section class="chap reveal" id="c2">
+            <div class="chap-head">
+              <span class="chap-no">02</span>
+              <h3>天文</h3><em>ASTRONOMY</em>
+              <span class="cn">太阳走十五度，交一个节气</span>
+            </div>
+            <div class="prose">
+              <p>把太阳在天球上的运行轨迹（黄道）等分为二十四段，每段 15°，太阳每走到一个分点，就交一个节气。所以节气是阳历，与月亮的圆缺无关，这也是它能稳定指导农事的根本原因。</p>
+
+              <div class="astro-wrap">
+                <div class="astro-fig">
+                  <svg id="astroWheel" viewBox="0 0 300 300" aria-label="二十四节气黄道示意图"></svg>
+                  <div class="astro-cap">黄道二十四等分示意图（红色为「八节」）</div>
+                </div>
+                <div>
+                  <p style="text-indent:0">一年 365.2422 日，除以 24，平均每节 15.22 日。但地球绕日轨道是椭圆，近日点跑得快、远日点跑得慢，所以真实的两节间隔在 14.7 至 15.7 日之间浮动——这就是节气公历日期每年会差一两天的原因。</p>
+                  <p style="text-indent:0">最早被确定的是「八节」：二至二分加四立。它们对应公转轨道上最关键的位置——太阳直射点到达南北回归线，或正好经过赤道。</p>
+                </div>
+              </div>
+
+              <div class="table-wrap">
+                <table class="small-table">
+                  <thead><tr><th>八节</th><th>太阳黄经</th><th>天文含义</th><th>公历时间</th></tr></thead>
+                  <tbody id="eightBody"></tbody>
+                </table>
+              </div>
+
+              <div class="twocol">
+                <div class="mini-prose">
+                  <h4>平气 · 定气</h4>
+                  <p>唐以前的历法把一回归年直接 24 等分，称为「平气」，每节固定 15 日多一点。</p>
+                  <p>清顺治二年（1645）《时宪历》正式改用「定气」：按太阳在黄道上的实际位置定节气，所以节气之间的天数不再相等。</p>
+                </div>
+                <div class="mini-prose">
+                  <h4>为什么清明总在 4 月 4—6 日</h4>
+                  <p>因为节气由太阳位置决定，而公历也是按太阳排的，两者天然对得上，所以每个节气的公历日期只在两三天内浮动。</p>
+                  <p>反过来，节气在农历里的日期就会大幅跳动，这也是「闰月」要不断调整的原因。</p>
+                </div>
+              </div>
+
+              <p class="note">换算小口诀：节气黄经 = 15° 的整数倍。春分 0°、夏至 90°、秋分 180°、冬至 270°，其余二十个依次排布。</p>
+            </div>
+          
+          <div class="to-gallery">
+            <p>斗柄指到哪个方位，就是哪一季；二十八宿又怎么把天空分成四象。</p>
+            <a href="cosmos.html#bei">去「节气万象」看星空那一节 →</a>
+          </div>
+</section>
+
+          <!-- 03 七十二候（概念，具体表格在图鉴） -->
+          <section class="chap reveal" id="c3">
+            <div class="chap-head">
+              <span class="chap-no">03</span>
+              <h3>七十二候</h3><em>SEVENTY-TWO</em>
+              <span class="cn">五日一候，一年七十二次</span>
+            </div>
+            <div class="prose clearfix">
+              <div class="figure float-img left">
+                <img src="images/hou.jpg" alt="桃始华，候鸟归来">
+                <div class="caption">桃始华 · 玄鸟至 · 草木萌动</div>
+              </div>
+              <p>古人把每个节气切成三段，每段五日，一年共七十二候。候，是气候与物候的合称。它比节气更细，细到能看见桃始华的那一天、寒蝉鸣的那一声。</p>
+              <p>明代《月令七十二候集解》为每一候都作了注解，是今天通行的版本。读七十二候，像读一部极短极美的自然笔记：没有一句抽象的话，全是能看见、能听见的东西。</p>
+              <div style="clear:both"></div>
+
+              <div class="hou-type">
+                <div><b>植物之候</b><span>桃始华、桐始华、菊有黄华、草木萌动、草木黄落。看花开花落，是最容易上手的一类物候。</span></div>
+                <div><b>动物之候</b><span>仓庚鸣、鸿雁来、玄鸟归、蛰虫始振、鹰化为鸠。候鸟来去，是古人判断季节最可靠的活信。</span></div>
+                <div><b>天地之候</b><span>东风解冻、雷乃发声、水始冰、虹藏不见。风雨、地气、水情的变化，构成节气的底噪。</span></div>
+              </div>
+
+              <div class="twocol">
+                <div class="mini-prose">
+                  <h4>古人怎么观测</h4>
+                  <p>一看物：记录花开、鸟来、虫鸣的初日。二看天：测影、记风向、记雷雨初现。三看水：河开河冻、露结霜降。</p>
+                  <p>这些记录逐代累积，才凝成七十二候这样精密的物候表。</p>
+                </div>
+                <div class="mini-prose">
+                  <h4>今天的物候学</h4>
+                  <p>现代物候学由竺可桢等人奠基，用同一套「看物知时」的方法研究气候变化：花期提前几天，就是气温升高的证据。</p>
+                  <p>七十二候因此从农事手册，变成了气候研究的一份古代基线数据。</p>
+                </div>
+              </div>
+
+              <p>这一页只讲「候」是怎么来的。具体到每一节气究竟是哪三候、每候五日对应什么物候，都放在
+                <b>节气图鉴</b>里，和图鉴卡片放在一起查，不重复。</p>
+
+              <div class="to-gallery">
+                <p>完整的「二十四节气 × 三候」对照表，在图鉴页一次性查完。</p>
+                <a href="gallery.html#hou">去图鉴看七十二候表 →</a>
+              </div>
+            </div>
+          </section>
+
+          <!-- 04 流转 -->
+          <section class="chap reveal" id="c4">
+            <div class="chap-head">
+              <span class="chap-no">04</span>
+              <h3>流转</h3><em>THROUGH TIME</em>
+              <span class="cn">一条走了三千年的时间线</span>
+            </div>
+            <div class="prose">
+              <div class="timeline">
+                <div class="tl-item"><div class="tl-year">先秦</div><h4>土圭测影，二分二至</h4><p>农人在日影里发现规律，先定下冬至、夏至两个极点，节气的骨架由此成形。</p></div>
+                <div class="tl-item"><div class="tl-year">西汉</div><h4>《太初历》与《淮南子》</h4><p>二十四节气被写入国家历法，名称与次序完整定型，成为指导农事的官方刻度。</p></div>
+                <div class="tl-item"><div class="tl-year">唐</div><h4>元稹《咏廿四气诗》</h4><p>一位诗人用二十四首诗，把节气从农书里取出来，放进了中国人的审美世界。</p></div>
+                <div class="tl-item"><div class="tl-year">宋</div><h4>月令、农书与市井生活</h4><p>节气渗入饮食、医药、节庆与市井风俗，不时不食成为普遍的日常秩序。</p></div>
+                <div class="tl-item"><div class="tl-year">明</div><h4>《月令七十二候集解》</h4><p>七十二候被系统注解，物候观察达到极细致的程度，成为后世通行范本。</p></div>
+                <div class="tl-item"><div class="tl-year">2016</div><h4>列入人类非遗</h4><p>中国人通过观察太阳周年运动而形成的时间知识体系及其实践获得世界承认。</p></div>
+                <div class="tl-item"><div class="tl-year">今天</div><h4>养生、美学与心理调节</h4><p>不种地的人也用它：按季节调整作息与饮食，在快节奏里为自己找一个慢下来的理由。</p></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 05 诗里的节气 -->
+          <section class="chap reveal" id="c5">
+            <div class="chap-head">
+              <span class="chap-no">05</span>
+              <h3>诗里的节气</h3><em>POETRY</em>
+              <span class="cn">二十四次可以入诗的时刻</span>
+            </div>
+            <div class="prose">
+              <div class="figure" style="margin-bottom:26px">
+                <img src="images/poem.jpg" alt="书案、宣纸与梅枝" style="max-height:320px;object-fit:cover;width:100%">
+                <div class="caption">一方砚、一支笔、一枚朱砂印</div>
+              </div>
+              <div class="poem-grid" id="poemGrid"></div>
+            </div>
+          </section>
+
+          <!-- 06 农谚 -->
+          <section class="chap reveal" id="c6">
+            <div class="chap-head">
+              <span class="chap-no">06</span>
+              <h3>农谚</h3><em>PROVERBS</em>
+              <span class="cn">一句顶一页农书</span>
+            </div>
+            <div class="prose">
+              <p>农谚是节气最朴素的说法，一句顶一页农书。它们不解释原理，只把几百年试错的结果，压成一句顺口的话。</p>
+              <div class="proverb-grid" id="provGrid"></div>
+            </div>
+          </section>
+
+          <!-- 07 典籍里的节气 -->
+          <section class="chap reveal" id="c7">
+            <div class="chap-head">
+              <span class="chap-no">07</span>
+              <h3>典籍里的节气</h3><em>SOURCES</em>
+              <span class="cn">九段原文，从西周到北魏</span>
+            </div>
+            <div class="prose">
+              <p>节气不是凭空发明的，它被一部部书写下来，才活到今天。下面九段原文，每一段都在解释前面某一章的话。点开卡片，可以看到白话译文，以及它到底说了什么。</p>
+              <div class="quote-grid" id="quoteGrid"></div>
+              <p class="note">点击卡片展开译文；每张卡右下角都连着对应节气的图鉴。</p>
+            </div>
+          </section>
+
+          <!-- 08 给现代人的话 -->
+          <section class="chap reveal" id="c8">
+            <div class="chap-head">
+              <span class="chap-no">08</span>
+              <h3>给现代人的话</h3><em>FOR TODAY</em>
+              <span class="cn">身体仍然记得四季</span>
+            </div>
+            <div class="prose">
+              <p>我们早已不必看天吃饭，但身体仍然记得四季。冬天该收，你却熬夜；夏天该散，你却整日待在空调里。节气提醒的其实是这件事：你的身体属于自然，不属于屏幕。</p>
+              <p>所以不妨把它当成一年二十四个小小的停顿。到了立春，吃一张春饼；到了冬至，早点回家煮一锅饺子。仪式感不必隆重，只要你还愿意抬头看一眼今天的天空。</p>
+              <div class="pull">一候五日，一年七十二次，天地都在悄悄地变。</div>
+              <p style="text-indent:0;text-align:center;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+                <a class="btn" href="gallery.html">去图鉴看看这二十四个名字 →</a>
+                <a class="btn ghost" href="health.html">这一节该怎么过 →</a>
+              </p>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ===================== 山峦收束（纸色渐入页脚） ===================== -->
+<div class="foot-hill" aria-hidden="true">
+  <svg viewBox="0 0 1440 140" preserveAspectRatio="none">
+    <defs>
+      <filter id="softHill" x="-10%" y="-40%" width="120%" height="200%">
+        <feGaussianBlur stdDeviation="3"/>
+      </filter>
+    </defs>
+    <path filter="url(#softHill)" fill="var(--hill1)" opacity=".38"
+      d="M0,104 C110,72 190,98 300,76 C410,54 470,88 566,80 C672,71 726,102 828,86 C930,70 1004,98 1108,82 C1212,66 1320,94 1440,76 L1440,140 L0,140 Z"/>
+    <path fill="var(--hill2)" opacity=".62"
+      d="M0,116 C130,96 210,118 320,100 C430,82 500,110 606,100 C712,90 780,116 886,102 C992,88 1070,112 1178,98 C1286,84 1360,108 1440,100 L1440,140 L0,140 Z"/>
+    <path fill="var(--hill3)"
+      d="M0,128 C160,120 260,130 380,124 C500,118 600,130 720,126 C840,122 940,132 1060,126 C1180,120 1320,130 1440,124 L1440,140 L0,140 Z"/>
+  </svg>
+</div>
+<footer>
+  <div class="f-logo">节气拾遗</div>
+  <p>春生夏长，秋收冬藏 —— 二十四节气文化志</p>
+  <div class="f-line"></div>
+  <p>版权所有 &copy; 2026 节气拾遗文化网 ｜ 制作人：李昕 ｜ 班级：计算机科学与技术</p>
+  <p>联系方式：<a href="mailto:lixin@example.com">lixin@example.com</a> ｜ 项目仓库：<a href="https://github.com/" target="_blank" rel="noopener">GitHub</a></p>
+  <p>内容整理自《淮南子 · 天文训》《月令七十二候集解》及公开非遗资料，仅用于课程学习与传统文化推广。</p>
+</footer>
+
+<button id="backTop" title="回到顶部">↑</button>
+
+<script src="js/script.js?v=12"></script>
+</body>
+</html>

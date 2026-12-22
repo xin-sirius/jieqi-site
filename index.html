@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-season="winter">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>节气拾遗 · 首页 | 二十四节气文化网站</title>
+  <meta name="description" content="弘扬中国传统文化的二十四节气网站：节气图鉴、七十二候、文化长廊、民俗互动与四时养生。">
+  <link rel="stylesheet" href="css/style.css?v=12">
+</head>
+<body data-page="home">
+
+<div id="progress"></div>
+
+<!-- ===================== 背景层：纸纤维 + 季相墨晕 + 飘落物候 ===================== -->
+<div id="bgArt" aria-hidden="true">
+  <div class="grain"></div>
+  <div class="wash w1"></div>
+  <div class="wash w2"></div>
+  <div class="wash w3"></div>
+  <canvas id="motif"></canvas>
+</div>
+
+<!-- ===================== 导航栏 ===================== -->
+<nav class="navbar">
+  <a class="logo" href="index.html">
+    <span class="seal">节气<br>拾遗</span>
+    <span><b>节气拾遗</b><small>SOLAR TERMS · 时间里的中国</small></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">首页</a></li>
+    <li><a href="gallery.html">节气图鉴</a></li>
+    <li><a href="culture.html">文化长廊</a></li>
+    <li><a href="cosmos.html">节气万象</a></li>
+    <li><a href="health.html">顺时养生</a></li>
+    <li><a href="customs.html">民俗互动</a></li>
+  </ul>
+  <div class="nav-tools">
+    <button class="sz" id="seasonBtn" title="切换四季主题色">冬 · 藏</button>
+  </div>
+</nav>
+
+<main>
+
+  <!-- ===================== 首屏 Banner ===================== -->
+  <header class="hero" id="hero">
+    <div class="hero-bg show" id="heroBg1"></div>
+    <div class="hero-bg" id="heroBg2"></div>
+    <div class="hero-tint"></div>
+    <div class="hero-inner">
+      <span class="eyebrow">人类非物质文化遗产 · 2016</span>
+      <h1 class="hero-title">
+        <span class="pair"><button class="hw" data-season="spring" type="button">春生</button><em>·</em><button class="hw" data-season="summer" type="button">夏长</button></span>
+        <span class="pair"><button class="hw" data-season="autumn" type="button">秋收</button><em>·</em><button class="hw" data-season="winter" type="button">冬藏</button></span>
+      </h1>
+      <p class="hero-line" id="heroLine">水泽腹坚，雪落无声</p>
+      <p class="sub">二十四个名字，是中国人写给时间的情书</p>
+      <div class="hero-tap">点这四个字，看同一片山水的四季流转</div>
+      <div class="meta-row">
+        <span class="pill" id="todayPill">正在读取今日……</span>
+        <span class="pill gold" id="nextPill">下一个节气</span>
+        <span class="pill" id="solarPill">太阳黄经 —</span>
+      </div>
+      <a class="hero-demo" href="customs.html#video"><i>▶</i>5 分钟看懂这个站怎么用</a>
+      <div class="scroll-hint">向下，听一段节气的故事<span></span></div>
+    </div>
+  </header>
+
+  <!-- ===================== 今日节气 ===================== -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="en">NOW · 此刻</span>
+        <h2>今日是何节气</h2>
+        <p>一节气十五日，一气三候，一候五日。你的今天，正落在某一段古老的气候里。</p>
+        <div class="rule"></div>
+      </div>
+
+      <div class="now-grid reveal">
+        <div class="panel">
+          <div class="tagline" id="nowSeason">冬 · 藏</div>
+          <h3 id="nowName">大雪</h3>
+          <div class="date" id="nowDate">12月6-8日 · 太阳黄经 255°</div>
+          <div class="hou-list" id="nowHou"></div>
+          <p style="margin-top:20px;font-size:14px;color:var(--ink-2)" id="nowDesc"></p>
+          <button class="btn" style="margin-top:20px" onclick="openModal(state.nowIndex)">查看详情</button>
+        </div>
+        <div class="panel count-box">
+          <span class="lab">距离下一个节气</span>
+          <span id="countdown-day">--</span>
+          <span class="unit">天</span>
+          <div class="next" id="nextName"></div>
+          <p style="font-size:13px;color:var(--ink-2);margin-top:14px;padding:0 12px">
+            节气是太阳的刻度：每走 15° 黄经，天地换一次呼吸。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 节气圆盘 ===================== -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="en">THE WHEEL · 天时</span>
+        <h2>二十四节气圆盘</h2>
+        <p>把一整年摊开成一个圆。点击盘上的名字，读它的三候、习俗与农谚。</p>
+        <div class="rule"></div>
+      </div>
+      <div class="ring-wrap reveal">
+        <div>
+          <div class="ring" id="ring">
+            <svg viewBox="0 0 460 460" id="ringSvg" aria-label="二十四节气圆盘"></svg>
+            <div class="ring-core">
+              <div class="big" id="ringName">大雪</div>
+              <div class="sm" id="ringSub">冬季 · 黄经 255°</div>
+              <div class="no" id="ringNo">第 21 个节气</div>
+            </div>
+          </div>
+          <div class="ring-legend">
+            <span><b style="background:#4f7a52"></b>春</span>
+            <span><b style="background:#a8342c"></b>夏</span>
+            <span><b style="background:#a8792b"></b>秋</span>
+            <span><b style="background:#3c5a72"></b>冬</span>
+            <span>虚线圈＝今天所在的节气</span>
+          </div>
+        </div>
+        <div class="ring-side" id="ringSide"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 四季六气 ===================== -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="en">FOUR SEASONS · 四时</span>
+        <h2>四季六气</h2>
+        <p>一年分四时，一时有六气。切换季节，看这一季的六个名字。</p>
+        <div class="rule"></div>
+      </div>
+      <div class="season-tabs">
+        <button data-s="spring" onclick="changeSeason('spring',this)">春 · 生</button>
+        <button data-s="summer" onclick="changeSeason('summer',this)">夏 · 长</button>
+        <button data-s="autumn" onclick="changeSeason('autumn',this)">秋 · 收</button>
+        <button data-s="winter" onclick="changeSeason('winter',this)">冬 · 藏</button>
+      </div>
+      <div class="season-card reveal" id="seasonCard">
+        <div class="season-photo">
+          <img id="sImg" src="images/winter.jpg" alt="冬 · 藏">
+          <span id="sWord">冬 · 藏</span>
+        </div>
+        <div class="season-body">
+          <div class="season-title" id="sTitle">冬</div>
+          <div class="season-desc" id="sDesc"></div>
+          <div class="mini-grid" id="sGrid"></div>
+          <a class="season-link" href="health.html#sec-season">看这一季该怎么养 →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 三个关键词 ===================== -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="en">WHY IT MATTERS · 为什么值得记住</span>
+        <h2>三个关键词</h2>
+        <div class="rule"></div>
+      </div>
+      <div class="trio reveal">
+        <article class="trio-card">
+          <div class="trio-head">
+            <i>01 · 天文</i>
+            <h4>黄经十五度</h4>
+          </div>
+          <p class="trio-quote">「日行一度，十五日为一节。」<cite>《淮南子 · 天文训》</cite></p>
+          <div class="trio-fig">
+            <svg id="miniWheel" viewBox="0 0 200 200" aria-label="黄经刻度盘"></svg>
+          </div>
+          <p>把太阳一年走过的黄道等分为二十四段，每 15° 交一个节气。它只跟太阳有关，与月亮的圆缺无关——所以节气是「阳历」，能稳定地指导农事。</p>
+          <dl class="facts">
+            <div><dt>一回归年</dt><dd>365.2422 日</dd></div>
+            <div><dt>平均一节</dt><dd>15.22 日</dd></div>
+            <div><dt>刻度起点</dt><dd>春分 0°</dd></div>
+          </dl>
+          <p class="mini-note">清 1645 年《时宪历》起改用定气法：按太阳实际位置分节气，于是每节长短不再相等。</p>
+          <div class="card-go"><a href="culture.html#sec-astro">去文化长廊看黄道示意图</a><span>天文</span></div>
+        </article>
+
+        <article class="trio-card">
+          <div class="trio-head">
+            <i>02 · 物候</i>
+            <h4>七十二候</h4>
+          </div>
+          <p class="trio-quote">「五日谓之候，三候谓之气。」<cite>《素问 · 六节藏象论》</cite></p>
+          <div class="trio-fig" style="height:auto;display:block;padding-top:6px">
+            <div class="hou-matrix" id="miniHou"></div>
+            <div class="hou-legend" style="margin-bottom:4px">
+              <span><b style="background:#4f7a52"></b>春</span>
+              <span><b style="background:#a8342c"></b>夏</span>
+              <span><b style="background:#a8792b"></b>秋</span>
+              <span><b style="background:#3c5a72"></b>冬</span>
+            </div>
+          </div>
+          <p>一个节气再切三段，每段五日，一年正好七十二候。上图三行分别是全年的初候、二候、三候，一年就是七十二次这样的微小变化。</p>
+          <dl class="facts">
+            <div><dt>一候</dt><dd>5 日</dd></div>
+            <div><dt>一节气</dt><dd>3 候</dd></div>
+            <div><dt>全年</dt><dd>72 候</dd></div>
+          </dl>
+          <p class="mini-note">候名只写看得见的东西：桃始华、仓庚鸣、腐草为萤，一句一个画面。</p>
+          <div class="chips" style="margin-top:12px">
+            <span>以立春为例</span><span>东风解冻</span><span>蛰虫始振</span><span>鱼陟负冰</span>
+          </div>
+          <div class="card-go"><a href="gallery.html#hou">去图鉴看七十二候全表</a><span>物候</span></div>
+        </article>
+
+        <article class="trio-card">
+          <div class="trio-head">
+            <i>03 · 生活</i>
+            <h4>不时不食</h4>
+          </div>
+          <p class="trio-quote">「不时不食。」<cite>《论语 · 乡党》</cite></p>
+          <div class="trio-fig" style="height:auto;display:block;padding-top:8px">
+            <div class="chips">
+              <span>立春 · 春饼</span><span>清明 · 青团</span>
+              <span>夏至 · 过水面</span><span>大暑 · 伏茶</span>
+              <span>立秋 · 炖肉</span><span>霜降 · 柿子</span>
+              <span>冬至 · 饺子</span><span>大寒 · 年糕</span>
+            </div>
+          </div>
+          <p>节气不只是天时，还是一份生活秩序：什么时候播种、什么时候收、什么时候该补，都写在里面。所谓「不时不食」，是让身体跟着季节吃饭。</p>
+          <dl class="facts">
+            <div><dt>春季</dt><dd>养肝 · 少酸多甘</dd></div>
+            <div><dt>夏季</dt><dd>养心 · 忌贪凉</dd></div>
+            <div><dt>秋季</dt><dd>养肺 · 润燥</dd></div>
+            <div><dt>冬季</dt><dd>养肾 · 藏精</dd></div>
+          </dl>
+          <p class="mini-note">跟着节气调整作息，比任何补品都来得温和。</p>
+          <div class="card-go"><a href="health.html">去顺时养生看今天该怎么过</a><span>生活</span></div>
+        </article>
+      </div>
+
+      <!-- 通往「节气万象」的一条窄带 -->
+      <a class="cos-entry reveal" href="cosmos.html">
+        <span class="ce-tag">另有一页 · 万象</span>
+        <span class="ce-txt">节气 × 闰月 × 律吕 × 斗柄 × 干支 —— 把它放回更大的坐标系里看</span>
+        <span class="ce-arrow">去看看 →</span>
+      </a>
+    </div>
+  </section>
+
+
+  <!-- ===================== 今日一笺（典籍每日轮换） ===================== -->
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="daily reveal" id="daily">
+        <div class="seal-sm">今日<br>一笺</div>
+        <div class="q" id="dailyText">天地玄黄，宇宙洪荒。</div>
+        <div class="ops">
+          <a class="btn ghost" id="dailyLink" href="culture.html" style="padding:7px 16px;font-size:12.5px;letter-spacing:1px">读一句 →</a>
+          <button id="dailyPrev">上一句</button>
+          <button id="dailyNext">换一句</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ===================== 音频 ===================== -->
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="audio-card reveal">
+        <div class="txt">
+          <h4>听一段音乐，享受美好时光</h4>
+          <p><b>它是全站播放的</b>：在这一页听到哪一句，翻到图鉴、长廊、养生，下一页会接着放，不会从头再来；想停就按播放器上的暂停，想彻底关掉，按别页左下角那个圆形小播放器旁边的 ×。</p>
+        </div>
+        <div class="audio-side">
+          <span class="audio-lab">听 · 轻音乐</span>
+          <audio id="bgmNative" controls preload="metadata">
+            <source src="audio/bgm.mp3" type="audio/mpeg">
+            您的浏览器不支持音频播放，请更换浏览器或下载音频文件。
+          </audio>
+          <span class="audio-lab dim">离开这一页时会记住听到哪儿</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===================== 页脚 ===================== -->
+<!-- ===================== 山峦收束（纸色渐入页脚） ===================== -->
+<div class="foot-hill" aria-hidden="true">
+  <svg viewBox="0 0 1440 140" preserveAspectRatio="none">
+    <defs>
+      <filter id="softHill" x="-10%" y="-40%" width="120%" height="200%">
+        <feGaussianBlur stdDeviation="3"/>
+      </filter>
+    </defs>
+    <path filter="url(#softHill)" fill="var(--hill1)" opacity=".38"
+      d="M0,104 C110,72 190,98 300,76 C410,54 470,88 566,80 C672,71 726,102 828,86 C930,70 1004,98 1108,82 C1212,66 1320,94 1440,76 L1440,140 L0,140 Z"/>
+    <path fill="var(--hill2)" opacity=".62"
+      d="M0,116 C130,96 210,118 320,100 C430,82 500,110 606,100 C712,90 780,116 886,102 C992,88 1070,112 1178,98 C1286,84 1360,108 1440,100 L1440,140 L0,140 Z"/>
+    <path fill="var(--hill3)"
+      d="M0,128 C160,120 260,130 380,124 C500,118 600,130 720,126 C840,122 940,132 1060,126 C1180,120 1320,130 1440,124 L1440,140 L0,140 Z"/>
+  </svg>
+</div>
+<footer>
+  <div class="f-logo">节气拾遗</div>
+  <p>春生夏长，秋收冬藏 —— 二十四节气文化志</p>
+  <div class="f-line"></div>
+  <p>版权所有 &copy; 2026 节气拾遗文化网 ｜ 制作人：李昕 ｜ 班级：计算机科学与技术</p>
+  <p>联系方式：<a href="mailto:lixin@example.com">lixin@example.com</a> ｜ 项目仓库：<a href="https://github.com/" target="_blank" rel="noopener">GitHub</a></p>
+  <p>内容整理自《淮南子 · 天文训》《月令七十二候集解》及公开非遗资料，仅用于课程学习与传统文化推广。</p>
+</footer>
+
+<button id="backTop" title="回到顶部">↑</button>
+
+<!-- ===================== 节气详情弹窗 ===================== -->
+
+<script src="js/script.js?v=12"></script>
+</body>
+</html>

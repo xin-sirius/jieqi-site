@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-season="winter">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>民俗互动 · 二十四节气文化网站</title>
+  <meta name="description" content="节气的传统习俗、项目演示视频，以及你最喜欢的节气投票与留言互动。">
+  <link rel="stylesheet" href="css/style.css?v=12">
+</head>
+<body data-page="customs">
+
+<div id="progress"></div>
+
+<!-- ===================== 背景层：纸纤维 + 季相墨晕 + 飘落物候 ===================== -->
+<div id="bgArt" aria-hidden="true">
+  <div class="grain"></div>
+  <div class="wash w1"></div>
+  <div class="wash w2"></div>
+  <div class="wash w3"></div>
+  <canvas id="motif"></canvas>
+</div>
+
+<nav class="navbar">
+  <a class="logo" href="index.html">
+    <span class="seal">节气<br>拾遗</span>
+    <span><b>节气拾遗</b><small>SOLAR TERMS · 时间里的中国</small></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">首页</a></li>
+    <li><a href="gallery.html">节气图鉴</a></li>
+    <li><a href="culture.html">文化长廊</a></li>
+    <li><a href="cosmos.html">节气万象</a></li>
+    <li><a href="health.html">顺时养生</a></li>
+    <li><a href="customs.html">民俗互动</a></li>
+  </ul>
+  <div class="nav-tools">
+    <button class="sz" id="seasonBtn" title="切换四季主题色">冬 · 藏</button>
+  </div>
+</nav>
+
+<main>
+  <!-- 视频：先放功能演示，方便初次访问的人先看懂怎么用 -->
+  <section class="section" id="video">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="en">VIDEO · 影像</span>
+        <h2>影像记录</h2>
+        <p>一段是带讲解的网站功能演示，一段是节气文化短片。</p>
+        <div class="rule"></div>
+      </div>
+      <div class="video-lead">
+        <div class="vl-tag">HOW TO USE · 先看这个</div>
+        <h4>① 项目功能演示</h4>
+        <video controls preload="metadata" poster="images/hero.jpg">
+          <source src="video/demo.mp4" type="video/mp4">
+          您的浏览器不支持视频播放，请下载 <a href="video/demo.mp4">demo.mp4</a> 观看。
+        </video>
+        <div class="cap">约 5 分半走完主体功能：首页今日节气与倒计时 → 四季切换 → 节气圆盘 → 点开卡片后的抽屉五个标签 → 图鉴筛选与七十二候表 → 长廊目录与典籍 → 万象的律吕、星空、闰月与干支 → 养生笺、清单、速查表与体质小测 → 民俗投票与留言。讲解配音与内嵌字幕随视频一起播放。</div>
+      </div>
+
+      <div class="video-sub">
+        <div class="vl-tag">FILM · 文化短片</div>
+        <h4>② 二十四节气 · 短片</h4>
+        <video controls preload="metadata" poster="images/hou.jpg">
+          <source src="video/film.mp4" type="video/mp4">
+          您的浏览器不支持视频播放，请下载 <a href="video/film.mp4">film.mp4</a> 观看。
+        </video>
+        <div class="cap">四分钟，讲二十四节气的由来、物候之美与当代意义，作为功能演示之后的气氛片。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 习俗卡片 -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="en">CUSTOMS · 民俗</span>
+        <h2>节气里的烟火气</h2>
+        <p>节气的下半场，是吃、是走动、是和人见面。以下是八件最有人情味的节气小事。</p>
+        <div class="rule"></div>
+      </div>
+      <div class="custom-grid" id="customGrid"></div>
+
+      <div class="panel reveal" style="margin-top:28px">
+        <h4 style="font-family:var(--brush);font-size:24px;font-weight:400;color:var(--red);letter-spacing:2px;margin-bottom:8px">今年可以先做这三件事</h4>
+        <ul style="font-size:14.5px;color:var(--ink-2);line-height:2">
+          <li>立春那天吃一次春饼，拍张照，记下年份。</li>
+          <li>夏至煮一碗过水面，放两个冰块，听蝉声。</li>
+          <li>冬至回家包饺子，或者替家人包一次。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 互动 -->
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="en">INTERACT · 互动</span>
+        <h2>你最喜欢的节气是</h2>
+        <p>选一个名字，它会留在你的浏览器里，也会被统计进这一季的投票。</p>
+        <div class="rule"></div>
+      </div>
+
+      <div class="inter">
+        <form class="form-card" id="voteForm" onsubmit="return false">
+          <h4>投上一票</h4>
+
+          <label for="userName">你的昵称</label>
+          <input type="text" id="userName" placeholder="例如：昕" maxlength="12" autocomplete="off">
+
+          <label for="jieqiSelect">偏爱的节气</label>
+          <select id="jieqiSelect"></select>
+
+          <label>你还想在这个网站看到什么（可多选）</label>
+          <div style="display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--ink-2);margin-top:6px">
+            <label style="display:flex;align-items:center;gap:6px;margin:0;cursor:pointer">
+              <input type="checkbox" name="want" value="节气食单"> 节气食单
+            </label>
+            <label style="display:flex;align-items:center;gap:6px;margin:0;cursor:pointer">
+              <input type="checkbox" name="want" value="二十四节气手绘"> 手绘节气
+            </label>
+            <label style="display:flex;align-items:center;gap:6px;margin:0;cursor:pointer">
+              <input type="checkbox" name="want" value="农事日历"> 农事日历
+            </label>
+          </div>
+
+          <button type="button" class="btn btn-block" id="voteBtn">提交留言</button>
+          <button type="button" class="btn ghost btn-block" id="clearBtn">清空我的留言</button>
+          <p style="font-size:12px;color:var(--ink-2);margin-top:14px">
+            数据保存在浏览器 localStorage，刷新不丢失；换设备不会同步。
+          </p>
+        </form>
+
+        <div class="form-card">
+          <h4>大家的选择</h4>
+          <div id="statBox"></div>
+          <h4 style="margin-top:26px;font-size:20px">留言墙</h4>
+          <div id="msgBoard"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ===================== 山峦收束（纸色渐入页脚） ===================== -->
+<div class="foot-hill" aria-hidden="true">
+  <svg viewBox="0 0 1440 140" preserveAspectRatio="none">
+    <defs>
+      <filter id="softHill" x="-10%" y="-40%" width="120%" height="200%">
+        <feGaussianBlur stdDeviation="3"/>
+      </filter>
+    </defs>
+    <path filter="url(#softHill)" fill="var(--hill1)" opacity=".38"
+      d="M0,104 C110,72 190,98 300,76 C410,54 470,88 566,80 C672,71 726,102 828,86 C930,70 1004,98 1108,82 C1212,66 1320,94 1440,76 L1440,140 L0,140 Z"/>
+    <path fill="var(--hill2)" opacity=".62"
+      d="M0,116 C130,96 210,118 320,100 C430,82 500,110 606,100 C712,90 780,116 886,102 C992,88 1070,112 1178,98 C1286,84 1360,108 1440,100 L1440,140 L0,140 Z"/>
+    <path fill="var(--hill3)"
+      d="M0,128 C160,120 260,130 380,124 C500,118 600,130 720,126 C840,122 940,132 1060,126 C1180,120 1320,130 1440,124 L1440,140 L0,140 Z"/>
+  </svg>
+</div>
+<footer>
+  <div class="f-logo">节气拾遗</div>
+  <p>春生夏长，秋收冬藏 —— 二十四节气文化志</p>
+  <div class="f-line"></div>
+  <p>版权所有 &copy; 2026 节气拾遗文化网 ｜ 制作人：李昕 ｜ 班级：计算机科学与技术</p>
+  <p>联系方式：<a href="mailto:lixin@example.com">lixin@example.com</a> ｜ 项目仓库：<a href="https://github.com/" target="_blank" rel="noopener">GitHub</a></p>
+  <p>内容整理自《淮南子 · 天文训》《月令七十二候集解》及公开非遗资料，仅用于课程学习与传统文化推广。</p>
+</footer>
+
+<button id="backTop" title="回到顶部">↑</button>
+
+
+<script src="js/script.js?v=12"></script>
+</body>
+</html>
